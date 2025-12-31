@@ -1,0 +1,240 @@
+#include <iostream>
+#include <vector>
+#include <string>
+#include <limits>
+
+using namespace std;
+
+int main()
+{
+    vector<string> names;
+    vector<float> grades;
+
+    
+    int choice;
+
+    do
+    {
+        cout << "\n--- Student Management System ---\n";
+        cout << "1. Add student (name with spaces)\n";
+        cout << "2. Display students\n";
+        cout << "3. Calculate average\n";
+        cout << "4. Edit student grade\n";
+        cout << "5. Delete student\n";
+        cout << "6. Show highest & lowest\n";
+        cout << "7. Sort students (highest -> lowest)\n";
+        cout << "8. Exit\n";
+        cout << "Enter your choice: ";
+
+        // input validation for choice
+        while (!(cin >> choice))
+        {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Invalid input. Enter a number: ";
+        }
+        cin.ignore(numeric_limits<streamsize>::max(), '\n'); // remove newline
+
+        switch (choice)
+        {
+        case 1:
+        {
+            string name;
+            float grade;
+
+            cout << "Enter student name: ";
+            getline(cin, name);
+
+            cout << "Enter student grade: ";
+            while (!(cin >> grade))
+            {
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                cout << "Invalid grade. Enter a number: ";
+            }
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+            names.push_back(name);
+            grades.push_back(grade);
+
+            cout << "Student added successfully.\n";
+            break;
+        }
+
+        case 2:
+        {
+            if (names.size() == 0)
+            {
+                cout << "No students yet.\n";
+            }
+            else
+            {
+                cout << "\nStudents List:\n";
+                for (int i = 0; i < (int)names.size(); i++)
+                {
+                    cout << (i + 1) << ") " << names[i] << " - " << grades[i] << "\n";
+                }
+            }
+            break;
+        }
+
+        case 3:  //Calculates Avg
+    
+        {
+            if (grades.size() == 0)
+            {
+                cout << "No students available.\n";
+            }
+            else
+            {
+                float sum = 0;
+                for (int i = 0; i < (int)grades.size(); i++)
+                    sum += grades[i];
+                cout << "Average grade = " << sum / grades.size() << "\n";
+            }
+            break;
+        }
+
+        case 4:
+        { // Edit grade
+            if (names.size() == 0)
+            {
+                cout << "No students yet.\n";
+                break;
+            }
+
+            string searchName;
+            cout << "Enter student name to edit: ";
+            getline(cin, searchName);
+
+            int index = -1;
+            for (int i = 0; i < (int)names.size(); i++)
+            {
+                if (names[i] == searchName)
+                {
+                    index = i;
+                    break;
+                }
+            }
+
+            if (index == -1)
+            {
+                cout << "Student not found.\n";
+            }
+            else
+            {
+                float newGrade;
+                cout << "Enter new grade: ";
+                while (!(cin >> newGrade))
+                {
+                    cin.clear();
+                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                    cout << "Invalid grade. Enter a number: ";
+                }
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+                grades[index] = newGrade;
+                cout << "Grade updated successfully.\n";
+            }
+            break;
+        }
+
+        case 5:
+        { // Delete student
+            if (names.size() == 0)
+            {
+                cout << "No students yet.\n";
+                break;
+            }
+
+            string searchName;
+            cout << "Enter student name to delete: ";
+            getline(cin, searchName);
+
+            int index = -1;
+            for (int i = 0; i < (int)names.size(); i++)
+            {
+                if (names[i] == searchName)
+                {
+                    index = i;
+                    break;
+                }
+            }
+
+            if (index == -1)
+            {
+                cout << "Student not found.\n";
+            }
+            else
+            {
+                names.erase(names.begin() + index);
+                grades.erase(grades.begin() + index);
+                cout << "Student deleted successfully.\n";
+            }
+            break;
+        }
+
+        case 6:
+        { // Highest & Lowest
+            if (grades.size() == 0)
+            {
+                cout << "No students available.\n";
+            }
+            else
+            {
+                int maxIndex = 0, minIndex = 0;
+                for (int i = 1; i < (int)grades.size(); i++)
+                {
+                    if (grades[i] > grades[maxIndex])
+                        maxIndex = i;
+                    if (grades[i] < grades[minIndex])
+                        minIndex = i;
+                }
+                cout << "Highest: " << names[maxIndex] << " - " << grades[maxIndex] << "\n";
+                cout << "Lowest : " << names[minIndex] << " - " << grades[minIndex] << "\n";
+            }
+            break;
+        }
+
+        case 7:
+        { // Sort highest -> lowest (simple bubble sort)
+            if (grades.size() == 0)
+            {
+                cout << "No students to sort.\n";
+            }
+            else
+            {        for (int i = 0; i < (int)grades.size() - 1; i++)
+                {
+                    for (int j = 0; j < (int)grades.size() - 1 - i; j++)
+                    {
+                        if (grades[j] < grades[j + 1])
+                        {
+                            // swap grades
+                            float tempG = grades[j];
+                            grades[j] = grades[j + 1];
+                            grades[j + 1] = tempG;
+
+                            // swap matching names
+                            string tempN = names[j];
+                            names[j] = names[j + 1];
+                            names[j + 1] = tempN;
+                        }
+                    }
+                }
+                cout << "Students sorted (highest -> lowest).\n";
+            }
+            break;
+        }
+
+        case 8:
+            cout << "Goodbye!\n";
+            break;
+
+        default:
+            cout << "Invalid choice. Try again.\n";
+        }
+
+    } while (choice != 8);
+
+    return 0;
+}
